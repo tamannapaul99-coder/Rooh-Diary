@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="tableBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FBF9F6"/>
+      <stop offset="55%" stop-color="#F5DFCB"/>
+      <stop offset="100%" stop-color="#EAE8E5"/>
+    </linearGradient>
+    <linearGradient id="sunlight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#F5DFCB" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="300" fill="url(#tableBg)"/>
+  <polygon points="0,0 440,0 260,300 0,300" fill="url(#sunlight)"/>
+  <ellipse cx="410" cy="215" rx="145" ry="38" fill="#D8C3B0" opacity="0.45"/>
+  <ellipse cx="405" cy="205" rx="135" ry="34" fill="#FFFFFF" stroke="#E4E2DF" stroke-width="2"/>
+  <path d="M325 196 Q345 138 405 136 Q465 138 485 196 Q405 214 325 196 Z" fill="#D8A77E"/>
+  <path d="M342 190 Q362 146 405 144 Q448 146 468 190" fill="none" stroke="#B67E52" stroke-width="3" opacity="0.6"/>
+  <ellipse cx="385" cy="154" rx="10" ry="5" transform="rotate(-15 385 154)" fill="#FBF9F6" opacity="0.9"/>
+  <ellipse cx="415" cy="148" rx="11" ry="5" transform="rotate(10 415 148)" fill="#FBF9F6" opacity="0.9"/>
+  <ellipse cx="436" cy="164" rx="9" ry="4" transform="rotate(25 436 164)" fill="#FBF9F6" opacity="0.85"/>
+  <path d="M565 188 L645 206" stroke="#D8C3B0" stroke-width="8" stroke-linecap="round"/>
+  <ellipse cx="562" cy="187" rx="18" ry="9" fill="#EAE8E5"/>
+  <circle cx="170" cy="105" r="46" fill="#7A9A85" opacity="0.18"/>
+  <circle cx="195" cy="80" r="32" fill="#476552" opacity="0.14"/>
+</svg>

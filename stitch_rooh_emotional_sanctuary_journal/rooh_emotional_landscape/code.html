@@ -1,0 +1,340 @@
+<!DOCTYPE html><html lang="en" style=""><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&amp;family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{width:100%;margin:0;padding:0;background-color:#fbf9f6;color:#1b1c1a;overscroll-behavior-y:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "on-primary-container": "#133121", "tertiary": "#6b5c4c", "surface-dim": "#dbdad7", "on-primary-fixed-variant": "#2f4d3c", "surface-container-low": "#f5f3f0", "primary-fixed-dim": "#adceb8", "inverse-surface": "#30312f", "secondary-fixed": "#e9def9", "secondary-fixed-dim": "#cdc2dc", "tertiary-fixed": "#f5dfcb", "error-container": "#ffdad6", "on-primary": "#ffffff", "secondary-container": "#e7dbf6", "primary": "#476552", "inverse-on-surface": "#f2f0ed", "on-error-container": "#93000a", "primary-container": "#7a9a85", "on-tertiary": "#ffffff", "on-secondary-container": "#675f76", "on-error": "#ffffff", "primary-fixed": "#c9ebd3", "surface-container-high": "#eae8e5", "background": "#fbf9f6", "error": "#ba1a1a", "on-background": "#1b1c1a", "surface-bright": "#fbf9f6", "on-tertiary-fixed": "#25190d", "secondary": "#635b71", "surface": "#fbf9f6", "tertiary-container": "#a28f7e", "surface-container": "#efeeeb", "on-secondary": "#ffffff", "tertiary-fixed-dim": "#d8c3b0", "outline-variant": "#c2c8c1", "on-primary-fixed": "#022112", "surface-container-highest": "#e4e2df", "on-tertiary-fixed-variant": "#534436", "on-secondary-fixed-variant": "#4b4359", "on-surface": "#1b1c1a", "outline": "#727973", "inverse-primary": "#adceb8", "on-tertiary-container": "#35291c", "surface-container-lowest": "#ffffff", "on-secondary-fixed": "#1f182b", "surface-variant": "#e4e2df", "on-surface-variant": "#424843", "surface-tint": "#476552" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "gutter": "1.5rem", "margin": "1.5rem", "space-lg": "1.5rem", "space-xl": "2.5rem", "space-xs": "0.25rem", "space-md": "1rem", "space-sm": "0.5rem" }, fontFamily: { "body-md": ["Plus Jakarta Sans"], "headline-xl": ["Playfair Display"], "body-sm": ["Plus Jakarta Sans"], "quote": ["Playfair Display"], "headline-md": ["Playfair Display"], "headline-xl-mobile": ["Playfair Display"], "label-lg": ["Plus Jakarta Sans"], "headline-sm": ["Playfair Display"], "body-lg": ["Plus Jakarta Sans"], "headline-lg": ["Playfair Display"], "label-sm": ["Plus Jakarta Sans"], "label-md": ["Plus Jakarta Sans"], "headline-lg-mobile": ["Playfair Display"] }, fontSize: { "body-md": ["16px", { lineHeight: "24px", fontWeight: "400" }], "headline-xl": ["40px", { lineHeight: "52px", letterSpacing: "-0.02em", fontWeight: "500" }], "body-sm": ["14px", { lineHeight: "20px", fontWeight: "400" }], "quote": ["22px", { lineHeight: "34px", letterSpacing: "0.01em", fontWeight: "400" }], "headline-md": ["24px", { lineHeight: "32px", fontWeight: "500" }], "headline-xl-mobile": ["30px", { lineHeight: "38px", letterSpacing: "-0.01em", fontWeight: "500" }], "label-lg": ["14px", { lineHeight: "20px", letterSpacing: "0.01em", fontWeight: "600" }], "headline-sm": ["20px", { lineHeight: "28px", fontWeight: "600" }], "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }], "headline-lg": ["32px", { lineHeight: "42px", letterSpacing: "-0.01em", fontWeight: "500" }], "label-sm": ["11px", { lineHeight: "14px", letterSpacing: "0.03em", fontWeight: "500" }], "label-md": ["12px", { lineHeight: "16px", letterSpacing: "0.02em", fontWeight: "500" }], "headline-lg-mobile": ["26px", { lineHeight: "34px", letterSpacing: "0em", fontWeight: "500" }] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface font-body-md text-body-md flex flex-col min-h-screen selection:bg-primary-fixed selection:text-on-primary-fixed"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.03)]"><div class="h-16 px-gutter flex items-center justify-between"><div class="flex items-center gap-space-sm"><img alt="Rooh Brand Emblem" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1VODDFOam8X_wnLGn-vNhyekr0keB-AKtlaAxTvxyyQ3cV2Hf5erRtjlhT1VliPOo3VCctNikdBSkR-Kwgfhum1VczXnBRAVWmpzeH_NDnp-BGDyTPK5R-BqMOQkFkcxPxc0lxF5-f1Bg0tI_hxm6PjP8UOfg7K1nlZ0WZyc-EGinGWpPTlKLM0Uo-6y-7QsvZyJHfUwyG9pTBibqwMGfJd_528Qn7HXsCu3oRJtZQWLyHq_OZomBrJhnWX"><span class="font-headline-sm text-headline-sm text-on-surface tracking-tight ml-1">Rooh</span><span class="font-label-sm text-label-sm text-on-surface-variant/80 ml-2 hidden sm:inline-block">• Reflections</span></div><div class="flex items-center gap-space-md"><div class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant shadow-[0_1px_4px_rgba(44,44,46,0.02)]"><span class="material-symbols-outlined text-[16px] text-primary">lock</span><span class="font-label-sm text-label-sm text-on-surface-variant">Private</span></div><button aria-label="Profile" class="w-11 h-11 flex items-center justify-center rounded-full hover:bg-surface-container transition-colors duration-200"><img alt="Profile" class="w-8 h-8 rounded-full object-cover shadow-[0_2px_6px_rgba(0,0,0,0.04)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAyBpv8a9JDUONVMrQfr9vJokStKz5_InrAEleCrmVKJ0pZ57PZEhcH5b0VrqiGujioYkCwZUGkxWHy4TiazsP7T2oC3DftJH-qD3HHX3dt5mQQtf97QTORgXLMzwWMPqLOPYjzK2AEa73sETVZgdd78VpmQ4eJvEKq5gUbP8U0eKdMdlxghQ42OkG_tXvu8wzVPYegk0yMqtQzSrlsflhq2BO-SM8pXmJI9J1h8TU9eXKh50BbTO-8Aw"></button></div></div></header><main class="flex-1 w-full pt-16 pb-24 bg-surface flex flex-col relative"><div class="flex flex-col w-full px-gutter pb-8 space-y-space-xl">
+<section class="flex flex-col pt-2">
+
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Your Emotional Landscape</h2>
+
+</section>
+<!-- Organic Mood Tapestry Section -->
+<section class="flex flex-col space-y-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-tertiary">grain</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Mood Tapestry</h3>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant/70">Past 30 Days</span>
+</div>
+<!-- Interactive Pebble Garden Card -->
+<div class="p-6 rounded-[24px] bg-surface-container-lowest shadow-[0_4px_24px_-2px_rgba(44,44,46,0.03)] space-y-5">
+<!-- Pebbles Grid -->
+<div class="grid grid-cols-6 gap-2.5 sm:gap-3 py-1" id="pebble-container">
+<!-- Day 1-30 Organic Pebble Shapes -->
+<button aria-label="Day 1: Reflective" class="pebble-btn group relative aspect-square flex items-center justify-center rounded-[48%_52%_60%_40%/50%_45%_55%_50%] bg-secondary-fixed text-on-secondary-container transition-all duration-300 hover:scale-105 active:scale-95" data-date="May 1" data-mood="Reflective Stillness" data-note="Sat by the window observing early morning mist. Felt balanced." type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-on-secondary-container/40"></span>
+</button>
+<button aria-label="Day 2: Peaceful" class="pebble-btn group relative aspect-square flex items-center justify-center rounded-[55%_45%_48%_52%/42%_58%_42%_58%] bg-primary-fixed text-on-primary-fixed transition-all duration-300 hover:scale-105 active:scale-95" data-date="May 2" data-mood="Gentle Peace" data-note="A quiet walk through the pine reserve. Breathing felt deep and unburdened." type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-primary/40"></span>
+</button>
+<button aria-label="Day 3: Peaceful" class="pebble-btn group relative aspect-square flex items-center justify-center rounded-[40%_60%_52%_48%/60%_40%_60%_40%] bg-primary-fixed text-on-primary-fixed transition-all duration-300 hover:scale-105 active:scale-95" data-date="May 3" data-mood="Gentle Peace" data-note="Tended to house herbs. Mind settled easily." type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-primary/40"></span>
+</button>
+<button aria-label="Day 4: Warm Ease" class="pebble-btn group relative aspect-square flex items-center justify-center rounded-[50%_50%_40%_60%/45%_55%_45%_55%] bg-tertiary-fixed text-on-tertiary-fixed transition-all duration-300 hover:scale-105 active:scale-95" data-date="May 4" data-mood="Warm Radiance" data-note="Shared tea and candid laughter with an old acquaintance." type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary/40"></span>
+</button>
+<button aria-label="Day 5: Reflective" class="pebble-btn group relative aspect-square flex items-center justify-center rounded-[62%_38%_58%_42%/48%_52%_48%_52%] bg-secondary-fixed text-on-secondary-container transition-all duration-300 hover:scale-105 active:scale-95" data-date="May 5" data-mood="Reflective Stillness" data-note="Journaling late under warm reading lamplight." type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-on-secondary-container/40"></span>
+</button>
+<button aria-label="Day 6: Deep Dusk" class="pebble-btn group relative aspect-square flex items-center justify-center rounded-[45%_55%_65%_35%/55%_45%_55%_45%] bg-surface-container-highest text-on-surface-variant transition-all duration-300 hover:scale-105 active:scale-95" data-date="May 6" data-mood="Tender Dusk" data-note="Felt the heaviness of overdue sleep. Rested without self-criticism." type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-on-surface-variant/40"></span>
+</button>
+<button aria-label="Day 7: Peaceful" class="pebble-btn group relative aspect-square flex items-center justify-center rounded-[52%_48%_44%_56%/50%_50%_50%_50%] bg-primary-fixed text-on-primary-fixed transition-all duration-300 hover:scale-105 active:scale-95" data-date="May 7" data-mood="Gentle Peace" data-note="Slow Tuesday morning. No alarms, just daylight." type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-primary/40"></span>
+</button>
+<button aria-label="Day 8: Reflective" class="pebble-btn group relative aspect-square flex items-center justify-center rounded-[46%_54%_50%_50%/40%_60%_40%_60%] bg-secondary-fixed text-on-secondary-container transition-all duration-300 hover:scale-105 active:scale-95" data-date="May 8" data-mood="Reflective Stillness" data-note="Revisited memories from three years ago. Softened by distance." type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-on-secondary-container/40"></span>
+</button>
+<button aria-label="Day 9: Reflective" class="pebble-btn group relative aspect-square flex items-center justify-center rounded-[58%_42%_45%_55%/52%_48%_52%_48%] bg-secondary-fixed text-on-secondary-container transition-all duration-300 hover:scale-105 active:scale-95" data-date="May 9" data-mood="Reflective Stillness" data-note="Spent two quiet hours listening to rainfall against the awning." type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-on-secondary-container/40"></span>
+</button>
+<button aria-label="Day 10: Warm Ease" class="pebble-btn group relative aspect-square flex items-center justify-center rounded-[48%_52%_62%_38%/44%_56%_44%_56%] bg-tertiary-fixed text-on-tertiary-fixed transition-all duration-300 hover:scale-105 active:scale-95" data-date="May 10" data-mood="Warm Radiance" data-note="Unplanned baking. Cardamom and sourdough aroma filled the rooms." type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary/40"></span>
+</button>
+<button aria-label="Day 11: Peaceful" class="pebble-btn group relative aspect-square flex items-center justify-center rounded-[50%_50%_48%_52%/55%_45%_55%_45%] bg-primary-fixed text-on-primary-fixed transition-all duration-300 hover:scale-105 active:scale-95" data-date="May 11" data-mood="Gentle Peace" data-note="Meditated on letting unanswered questions simply exist." type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-primary/40"></span>
+</button>
+<button aria-label="Day 12: Reflective" class="pebble-btn group relative aspect-square flex items-center justify-center rounded-[43%_57%_54%_46%/48%_52%_48%_52%] bg-secondary-fixed text-on-secondary-container transition-all duration-300 hover:scale-105 active:scale-95" data-date="May 12" data-mood="Reflective Stillness" data-note="Reading poetry on the balcony as twilight faded." type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-on-secondary-container/40"></span>
+</button>
+<button aria-label="Day 13: Deep Dusk" class="pebble-btn group relative aspect-square flex items-center justify-center rounded-[57%_43%_40%_60%/60%_40%_60%_40%] bg-surface-container-highest text-on-surface-variant transition-all duration-300 hover:scale-105 active:scale-95" data-date="May 13" data-mood="Tender Dusk" data-note="A heavy afternoon of overthinking. Embraced a warm bath and unplugged." type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-on-surface-variant/40"></span>
+</button>
+<button aria-label="Day 14: Peaceful" class="pebble-btn group relative aspect-square flex items-center justify-center rounded-[48%_52%_56%_44%/46%_54%_46%_54%] bg-primary-fixed text-on-primary-fixed transition-all duration-300 hover:scale-105 active:scale-95" data-date="May 14" data-mood="Gentle Peace" data-note="Tuesday slow pace. Prepared a nourishing broth." type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-primary/40"></span>
+</button>
+<button aria-label="Day 15: Reflective" class="pebble-btn group relative aspect-square flex items-center justify-center rounded-[55%_45%_45%_55%/50%_50%_50%_50%] bg-secondary-fixed text-on-secondary-container transition-all duration-300 hover:scale-105 active:scale-95" data-date="May 15" data-mood="Reflective Stillness" data-note="Noticed my breathing slowing down spontaneously during work." type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-on-secondary-container/40"></span>
+</button>
+<button aria-label="Day 16: Reflective" class="pebble-btn group relative aspect-square flex items-center justify-center rounded-[42%_58%_52%_48%/45%_55%_45%_55%] bg-secondary-fixed text-on-secondary-container transition-all duration-300 hover:scale-105 active:scale-95" data-date="May 16" data-mood="Reflective Stillness" data-note="A long phone call listening to a close friend. Felt grounded." type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-on-secondary-container/40"></span>
+</button>
+<button aria-label="Day 17: Warm Ease" class="pebble-btn group relative aspect-square flex items-center justify-center rounded-[60%_40%_50%_50%/52%_48%_52%_48%] bg-tertiary-fixed text-on-tertiary-fixed transition-all duration-300 hover:scale-105 active:scale-95" data-date="May 17" data-mood="Warm Radiance" data-note="Felt deeply appreciated during a small work presentation." type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary/40"></span>
+</button>
+<button aria-label="Day 18: Peaceful" class="pebble-btn group relative aspect-square flex items-center justify-center rounded-[47%_53%_42%_58%/40%_60%_40%_60%] bg-primary-fixed text-on-primary-fixed transition-all duration-300 hover:scale-105 active:scale-95" data-date="May 18" data-mood="Gentle Peace" data-note="Saturday morning silence before the world awakened." type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-primary/40"></span>
+</button>
+<button aria-label="Day 19: Reflective" class="pebble-btn group relative aspect-square flex items-center justify-center rounded-[53%_47%_58%_42%/48%_52%_48%_52%] bg-secondary-fixed text-on-secondary-container transition-all duration-300 hover:scale-105 active:scale-95" data-date="May 19" data-mood="Reflective Stillness" data-note="Sorting old postcards and pressed wildflowers." type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-on-secondary-container/40"></span>
+</button>
+<button aria-label="Day 20: Reflective" class="pebble-btn group relative aspect-square flex items-center justify-center rounded-[40%_60%_46%_54%/54%_46%_54%_46%] bg-secondary-fixed text-on-secondary-container transition-all duration-300 hover:scale-105 active:scale-95" data-date="May 20" data-mood="Reflective Stillness" data-note="Quiet realization: I do not have to fix what is not broken." type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-on-secondary-container/40"></span>
+</button>
+<button aria-label="Day 21: Peaceful" class="pebble-btn group relative aspect-square flex items-center justify-center rounded-[56%_44%_48%_52%/44%_56%_44%_56%] bg-primary-fixed text-on-primary-fixed transition-all duration-300 hover:scale-105 active:scale-95" data-date="May 21" data-mood="Gentle Peace" data-note="Tuesday slow morning. Practiced ten mindful breaths before opening email." type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-primary/40"></span>
+</button>
+<button aria-label="Day 22: Deep Dusk" class="pebble-btn group relative aspect-square flex items-center justify-center rounded-[48%_52%_64%_36%/58%_42%_58%_42%] bg-surface-container-highest text-on-surface-variant transition-all duration-300 hover:scale-105 active:scale-95" data-date="May 22" data-mood="Tender Dusk" data-note="Energy drained early. Allowed myself to leave tasks unfinished." type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-on-surface-variant/40"></span>
+</button>
+<button aria-label="Day 23: Reflective" class="pebble-btn group relative aspect-square flex items-center justify-center rounded-[51%_49%_42%_58%/46%_54%_46%_54%] bg-secondary-fixed text-on-secondary-container transition-all duration-300 hover:scale-105 active:scale-95" data-date="May 23" data-mood="Reflective Stillness" data-note="Reflecting on boundaries. Said no with genuine kindness." type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-on-secondary-container/40"></span>
+</button>
+<button aria-label="Day 24: Warm Ease" class="pebble-btn group relative aspect-square flex items-center justify-center rounded-[44%_56%_52%_48%/50%_50%_50%_50%] bg-tertiary-fixed text-on-tertiary-fixed transition-all duration-300 hover:scale-105 active:scale-95" data-date="May 24" data-mood="Warm Radiance" data-note="Warm sun on my arms at the courtyard. Felt sudden lightness." type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary/40"></span>
+</button>
+<button aria-label="Day 25: Peaceful" class="pebble-btn group relative aspect-square flex items-center justify-center rounded-[58%_42%_46%_54%/42%_58%_42%_58%] bg-primary-fixed text-on-primary-fixed transition-all duration-300 hover:scale-105 active:scale-95" data-date="May 25" data-mood="Gentle Peace" data-note="Deep body relaxation during restorative evening yoga." type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-primary/40"></span>
+</button>
+<button aria-label="Day 26: Reflective" class="pebble-btn group relative aspect-square flex items-center justify-center rounded-[46%_54%_56%_44%/52%_48%_52%_48%] bg-secondary-fixed text-on-secondary-container transition-all duration-300 hover:scale-105 active:scale-95" data-date="May 26" data-mood="Reflective Stillness" data-note="Pondering next month's intentions with no pressure or strict targets." type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-on-secondary-container/40"></span>
+</button>
+<button aria-label="Day 27: Reflective" class="pebble-btn group relative aspect-square flex items-center justify-center rounded-[52%_48%_40%_60%/44%_56%_44%_56%] bg-secondary-fixed text-on-secondary-container transition-all duration-300 hover:scale-105 active:scale-95" data-date="May 27" data-mood="Reflective Stillness" data-note="Observing cloud patterns shift before sunset. Total quietude." type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-on-secondary-container/40"></span>
+</button>
+<button aria-label="Day 28: Peaceful" class="pebble-btn group relative aspect-square flex items-center justify-center rounded-[49%_51%_54%_46%/58%_42%_58%_42%] bg-primary-fixed text-on-primary-fixed transition-all duration-300 hover:scale-105 active:scale-95" data-date="May 28" data-mood="Gentle Peace" data-note="Tuesday slow morning ritual: poured coffee slowly, watched the morning sparrow." type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-primary/40"></span>
+</button>
+<button aria-label="Day 29: Warm Ease" class="pebble-btn group relative aspect-square flex items-center justify-center rounded-[59%_41%_47%_53%/46%_54%_46%_54%] bg-tertiary-fixed text-on-tertiary-fixed transition-all duration-300 hover:scale-105 active:scale-95" data-date="May 29" data-mood="Warm Radiance" data-note="Received an unexpected note of gratitude. Heart felt warm." type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary/40"></span>
+</button>
+<button aria-label="Day 30: Reflective" class="pebble-btn group relative aspect-square flex items-center justify-center rounded-[45%_55%_52%_48%/50%_50%_50%_50%] bg-secondary-fixed text-on-secondary-container transition-all duration-300 hover:scale-105 active:scale-95" data-date="Today" data-mood="Reflective Stillness" data-note="Arriving here today with gratitude for every quiet breath." type="button">
+<span class="w-2 h-2 rounded-full bg-on-secondary-container animate-pulse"></span>
+</button>
+</div>
+<!-- Pebble Detail Preview Drawer (Revealed upon tap) -->
+
+<!-- Color Legend -->
+<div class="flex items-center justify-between pt-2 px-1"><div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-primary-fixed inline-block"></span><span class="font-label-sm text-label-sm text-on-surface-variant">Peaceful</span></div><div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-secondary-fixed inline-block"></span><span class="font-label-sm text-label-sm text-on-surface-variant">Reflective</span></div><div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-tertiary-fixed inline-block"></span><span class="font-label-sm text-label-sm text-on-surface-variant">Radiant</span></div><div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-surface-container-highest inline-block"></span><span class="font-label-sm text-label-sm text-on-surface-variant">Dusk</span></div></div>
+</div>
+<!-- Summary Insight Card -->
+
+</section>
+<!-- Comforts Held (Saved Words of Kindness) -->
+<section class="flex flex-col space-y-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary">favorite</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Comforts Held</h3>
+</div>
+<span class="font-label-sm text-label-sm text-primary font-medium">3 Saved</span>
+</div>
+<div class="relative p-6 rounded-[24px] bg-surface-container-lowest shadow-[0_4px_20px_-2px_rgba(44,44,46,0.03)] flex flex-col space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-tertiary">air</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Anonymous whisper • Received April 18</span>
+</div>
+<button aria-label="Bookmark icon" class="text-primary hover:text-on-primary-container transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">bookmark</span>
+</button>
+</div>
+<blockquote class="font-quote text-quote text-on-surface leading-relaxed pl-3 italic border-l-0">
+        "Your softness is not a weakness; it is the reason people feel safe near you."
+      </blockquote>
+<div class="flex items-center justify-between pt-2">
+
+<button class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container transition-colors text-label-sm font-label-sm flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[14px]">reply</span>
+<span class="">Gentle Gratitude</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Unsent Letters Vault -->
+<section class="flex flex-col space-y-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-tertiary">drafts</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Unsent Letters Vault</h3>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Sealed &amp; Private</span>
+</div>
+
+<div class="grid grid-cols-1 gap-3 pt-1">
+<!-- Letter 1 -->
+<div class="letter-card group cursor-pointer p-4 rounded-2xl bg-surface-container-lowest hover:bg-surface-container-low shadow-[0_2px_12px_rgba(44,44,46,0.02)] transition-all duration-200 flex items-center justify-between">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="w-11 h-11 rounded-xl bg-surface-container flex items-center justify-center text-tertiary group-hover:bg-tertiary-fixed transition-colors">
+<span class="material-symbols-outlined text-[22px]">mail</span>
+</div>
+<div class="flex flex-col min-w-0">
+<h4 class="font-headline-sm text-headline-sm text-on-surface truncate group-hover:text-primary transition-colors">To my younger self</h4>
+
+</div>
+</div>
+<div class="flex items-center gap-1.5 text-on-surface-variant/70 shrink-0">
+<span class="material-symbols-outlined text-[18px]">lock</span>
+<span class="material-symbols-outlined text-[20px] group-hover:translate-x-0.5 transition-transform">chevron_right</span>
+</div>
+</div>
+<!-- Letter 2 -->
+<div class="letter-card group cursor-pointer p-4 rounded-2xl bg-surface-container-lowest hover:bg-surface-container-low shadow-[0_2px_12px_rgba(44,44,46,0.02)] transition-all duration-200 flex items-center justify-between">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="w-11 h-11 rounded-xl bg-surface-container flex items-center justify-center text-tertiary group-hover:bg-tertiary-fixed transition-colors">
+<span class="material-symbols-outlined text-[22px]">mark_email_read</span>
+</div>
+<div class="flex flex-col min-w-0">
+<h4 class="font-headline-sm text-headline-sm text-on-surface truncate group-hover:text-primary transition-colors">To the friend I lost touch with</h4>
+
+</div>
+</div>
+<div class="flex items-center gap-1.5 text-on-surface-variant/70 shrink-0">
+<span class="material-symbols-outlined text-[18px]">lock</span>
+<span class="material-symbols-outlined text-[20px] group-hover:translate-x-0.5 transition-transform">chevron_right</span>
+</div>
+</div>
+<!-- Letter 3 -->
+<div class="letter-card group cursor-pointer p-4 rounded-2xl bg-surface-container-lowest hover:bg-surface-container-low shadow-[0_2px_12px_rgba(44,44,46,0.02)] transition-all duration-200 flex items-center justify-between">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="w-11 h-11 rounded-xl bg-surface-container flex items-center justify-center text-tertiary group-hover:bg-tertiary-fixed transition-colors">
+<span class="material-symbols-outlined text-[22px]">mail</span>
+</div>
+<div class="flex flex-col min-w-0">
+<h4 class="font-headline-sm text-headline-sm text-on-surface truncate group-hover:text-primary transition-colors">To tomorrow</h4>
+
+</div>
+</div>
+<div class="flex items-center gap-1.5 text-on-surface-variant/70 shrink-0">
+<span class="material-symbols-outlined text-[18px]">lock</span>
+<span class="material-symbols-outlined text-[20px] group-hover:translate-x-0.5 transition-transform">chevron_right</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Sanctuary Security & Quiet Settings -->
+<section class="flex flex-col space-y-space-md">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary">security</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Sanctuary Settings</h3>
+</div>
+<div class="rounded-[24px] bg-surface-container-lowest shadow-[0_4px_20px_-2px_rgba(44,44,46,0.03)] p-5 space-y-4">
+<!-- Biometric & Passcode Indicator -->
+<div class="flex items-center justify-between pb-3">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[20px]">fingerprint</span>
+</div>
+<div>
+<div class="font-body-md text-body-md text-on-surface font-medium">Biometric &amp; Sanctuary Passcode</div>
+
+</div>
+</div>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-low text-primary text-label-sm font-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+          Protected
+        </span>
+</div>
+<!-- Ambient Soundscape Preference Selector -->
+
+<!-- Export Sanctuary Archive -->
+<div class="pt-3">
+<button class="w-full py-3.5 px-4 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface transition-colors duration-200 flex items-center justify-center gap-2 font-label-lg text-label-lg group" id="export-archive-btn" type="button">
+<span class="material-symbols-outlined text-[20px] text-tertiary group-hover:scale-110 transition-transform">cloud_download</span>
+<span class="">Export Sanctuary Archive</span>
+</button>
+
+</div>
+</div>
+</section>
+<!-- Quiet Toast Notification (Hidden by default) -->
+<div class="fixed bottom-24 left-1/2 -translate-x-1/2 z-40 opacity-0 pointer-events-none transition-all duration-300 transform translate-y-2 px-4 py-2.5 rounded-full bg-inverse-surface text-inverse-on-surface text-label-sm font-label-sm flex items-center gap-2 shadow-lg" id="sanctuary-toast">
+<span class="material-symbols-outlined text-[18px] text-primary-fixed">check_circle</span>
+<span id="toast-message" class="">Sanctuary archive compiled safely.</span>
+</div>
+</div>
+<script>
+  (function() {
+    // Pebble tapestry tap interactivity
+    const pebbleButtons = document.querySelectorAll('.pebble-btn');
+    const pebbleDate = document.getElementById('pebble-date');
+    const pebbleMood = document.getElementById('pebble-mood');
+    const pebbleNote = document.getElementById('pebble-note');
+    const pebbleDetail = document.getElementById('pebble-detail');
+
+    pebbleButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        pebbleButtons.forEach(b => b.classList.remove('scale-110', 'ring-2', 'ring-primary'));
+        btn.classList.add('scale-110');
+
+        const date = btn.getAttribute('data-date');
+        const mood = btn.getAttribute('data-mood');
+        const note = btn.getAttribute('data-note');
+
+        if (pebbleDate) pebbleDate.textContent = date;
+        if (pebbleMood) pebbleMood.textContent = mood;
+        if (pebbleNote) pebbleNote.textContent = '"' + note + '"';
+
+        if (pebbleDetail) {
+          pebbleDetail.classList.add('bg-surface-container');
+          setTimeout(() => {
+            pebbleDetail.classList.remove('bg-surface-container');
+          }, 300);
+        }
+      });
+    });
+
+    // Soundscape toggle behavior
+    const soundRain = document.getElementById('soundscape-rain');
+    const soundChimes = document.getElementById('soundscape-chimes');
+    const toast = document.getElementById('sanctuary-toast');
+    const toastMsg = document.getElementById('toast-message');
+
+    function showToast(text) {
+      if (!toast || !toastMsg) return;
+      toastMsg.textContent = text;
+      toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-2');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2600);
+    }
+
+    if (soundRain && soundChimes) {
+      soundRain.addEventListener('click', () => {
+        soundRain.className = 'sound-chip flex items-center justify-center gap-2 py-2.5 px-3 rounded-full bg-primary text-on-primary shadow-sm font-label-lg text-label-lg transition-all';
+        soundChimes.className = 'sound-chip flex items-center justify-center gap-2 py-2.5 px-3 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container font-label-lg text-label-lg transition-all';
+        showToast('Ambient atmosphere set to Gentle Rainfall.');
+      });
+
+      soundChimes.addEventListener('click', () => {
+        soundChimes.className = 'sound-chip flex items-center justify-center gap-2 py-2.5 px-3 rounded-full bg-primary text-on-primary shadow-sm font-label-lg text-label-lg transition-all';
+        soundRain.className = 'sound-chip flex items-center justify-center gap-2 py-2.5 px-3 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container font-label-lg text-label-lg transition-all';
+        showToast('Ambient atmosphere set to Wind Chimes.');
+      });
+    }
+
+    // Export Archive Action
+    const exportBtn = document.getElementById('export-archive-btn');
+    if (exportBtn) {
+      exportBtn.addEventListener('click', () => {
+        showToast('Encrypted archive prepared for your private device.');
+      });
+    }
+
+    // Letter vault gentle click response
+    const letterCards = document.querySelectorAll('.letter-card');
+    letterCards.forEach(card => {
+      card.addEventListener('click', () => {
+        const title = card.querySelector('h4') ? card.querySelector('h4').textContent : 'Letter';
+        showToast('Opening sealed vault: "' + title + '" with Face ID.');
+      });
+    });
+  })();
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-2px_12px_rgba(44,44,46,0.03)]" data-active-classes="text-primary font-semibold"><div class="flex justify-around items-center h-20 px-gutter max-w-lg mx-auto"><a class="flex flex-col items-center justify-center min-w-[56px] min-h-[44px] gap-0.5 text-on-surface-variant hover:text-on-surface transition-all duration-200" data-path="sanctuary" href="#"><span class="material-symbols-outlined text-[24px]">spa</span><span class="font-label-sm text-label-sm tracking-wide">Sanctuary</span></a><a class="flex flex-col items-center justify-center min-w-[56px] min-h-[44px] -translate-y-2 group transition-all duration-200" data-path="write" href="#"><div class="w-12 h-12 rounded-full bg-primary-container text-on-primary flex items-center justify-center shadow-[0_4px_16px_rgba(122,154,133,0.35)] hover:bg-primary transition-all duration-200"><span class="material-symbols-outlined text-[24px]">edit_note</span></div><span class="font-label-sm text-label-sm tracking-wide mt-1 text-on-surface-variant group-hover:text-on-surface">Write</span></a><a class="flex flex-col items-center justify-center min-w-[56px] min-h-[44px] gap-0.5 text-on-surface-variant hover:text-on-surface transition-all duration-200" data-path="whispers" href="#"><span class="material-symbols-outlined text-[24px]">air</span><span class="font-label-sm text-label-sm tracking-wide">Whispers</span></a><a aria-current="page" class="flex flex-col items-center justify-center min-w-[56px] min-h-[44px] gap-0.5 transition-all duration-200 text-primary font-semibold" data-path="reflections" href="#"><span class="material-symbols-outlined text-[24px]">cloud_circle</span><span class="font-label-sm text-label-sm tracking-wide">Reflections</span></a></div></nav>
+
+</body></html>
