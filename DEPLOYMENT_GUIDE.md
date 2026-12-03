@@ -95,8 +95,8 @@ This guide explains how to deploy **Rooh** end-to-end with:
    `https://rooh-sanctuary.pages.dev` (and any custom domain if you attach one).
 
 > **SPA Routing Note:**
-> - For **Cloudflare Pages**, `frontend/public/_redirects` (`/* /index.html 200`) handles client-side route refreshes.
-> - For **Cloudflare Workers (Static Assets)**, `frontend/wrangler.jsonc` (`"directory": "./dist"`, `"not_found_handling": "single-page-application"`) handles Vite `dist/` asset serving and React Router SPA fallback automatically. Set **Root directory** to `frontend`, **Build command** to `npm run build`, and **Deploy command** to `npx wrangler deploy`.
+> - **Cloudflare Workers (Static Assets):** `frontend/wrangler.jsonc` (`"directory": "./dist"`, `"not_found_handling": "single-page-application"`) handles Vite `dist/` asset serving and React Router SPA fallback automatically. Set **Root directory** to `frontend`, **Build command** to `npm install && npm run build`, and **Deploy command** to `npx wrangler deploy`.
+> - **Cloudflare Pages:** Cloudflare Pages serves `/index.html` automatically for unmatched routes when no `404.html` is present (avoid adding `/* /index.html 200` in `_redirects` if using Workers, as Workers rejects it with `[code: 100324]`).
 
 ---
 
