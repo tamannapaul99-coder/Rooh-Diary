@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "prebuild": "node -e \"import('fs').then(f=>f.rmSync('dist',{recursive:true,force:true}))\"",
     "build": "vite build",
     "preview": "vite preview"
   },
