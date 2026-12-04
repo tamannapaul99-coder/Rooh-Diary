@@ -1,7 +1,9 @@
 import React, { useCallback, useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { api } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import PasscodeModal from '../components/PasscodeModal';
+import SeoHead from '../components/SeoHead';
 
 const PEBBLE_SHAPES = [
   'rounded-[48%_52%_60%_40%/50%_45%_55%_50%]',
@@ -36,6 +38,7 @@ const PEBBLE_COLORS = {
 };
 
 export default function EmotionalLandscapePage() {
+  const navigate = useNavigate();
   const { user, showToast, updateProfile } = useAuth();
 
   const [pebbles, setPebbles] = useState([]);
@@ -43,6 +46,7 @@ export default function EmotionalLandscapePage() {
   const [comforts, setComforts] = useState([]);
   const [comfortIndex, setComfortIndex] = useState(0);
   const [letters, setLetters] = useState([]);
+  const [savedPrompts, setSavedPrompts] = useState([]);
   const [loading, setLoading] = useState(true);
 
   // Vault / Letter modal & Passcode gate
@@ -66,15 +70,17 @@ export default function EmotionalLandscapePage() {
   const loadReflections = useCallback(async () => {
     setLoading(true);
     try {
-      const [tapestryRes, comfortsRes, lettersRes] = await Promise.all([
+      const [tapestryRes, comfortsRes, lettersRes, promptsRes] = await Promise.all([
         api.get('/moods/tapestry'),
         api.get('/comforts'),
         api.get('/letters'),
+        api.get('/prompts/saved'),
       ]);
       const pebbleList = tapestryRes.data.pebbles || [];
       setPebbles(pebbleList);
       setComforts(comfortsRes.data.comforts || []);
       setLetters(lettersRes.data.letters || []);
+      setSavedPrompts(promptsRes.data.savedPrompts || []);
     } catch {
       showToast('Could not load emotional landscape.', 'error');
     } finally {
@@ -223,7 +229,14 @@ export default function EmotionalLandscapePage() {
   };
 
   return (
-    <div className="flex flex-col w-full max-w-2xl mx-auto px-gutter pb-8 space-y-space-xl">
+    <>
+      <SeoHead
+        title="Emotional Landscape & Reflections | Rooh Diary"
+        description="Private mood tapestry and unsent letters vault."
+        path="/reflections"
+        noindex
+      />
+      <div className="flex flex-col w-full max-w-2xl mx-auto px-gutter pb-8 space-y-space-xl">
       <section className="flex flex-col pt-2">
         <h2 className="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">
           Your Emotional Landscape
@@ -413,6 +426,47 @@ export default function EmotionalLandscapePage() {
           </div>
         )}
       </section>
+
+      {/* Saved Prompts */}
+      {savedPrompts.length > 0 && (
+        <section className="flex flex-col space-y-space-md">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <span className="material-symbols-outlined text-[18px] text-primary">bookmark</span>
+              <h3 className="font-headline-sm text-headline-sm text-on-surface">Saved Prompts</h3>
+            </div>
+            <span className="font-label-sm text-label-sm text-tertiary">
+              {savedPrompts.length} Saved
+            </span>
+          </div>
+          <div className="space-y-3">
+            {savedPrompts.map((sp) => (
+              <div
+                key={sp.promptId}
+                className="p-4 rounded-2xl bg-surface-container-lowest shadow-sm flex items-center justify-between gap-3"
+              >
+                <div className="min-w-0">
+                  <span className="font-label-sm text-label-sm text-tertiary">{sp.category}</span>
+                  <p className="font-body-sm text-body-sm text-on-surface truncate">
+                    “{sp.promptText}”
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() =>
+                    navigate('/write', {
+                      state: { prompt: sp.promptText },
+                    })
+                  }
+                  className="px-3.5 py-1.5 rounded-full bg-primary-container hover:bg-primary text-on-primary font-label-sm text-label-sm shrink-0"
+                >
+                  Write
+                </button>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Unsent Letters Vault */}
       <section className="flex flex-col space-y-space-md">
@@ -686,5 +740,6 @@ export default function EmotionalLandscapePage() {
         }}
       />
     </div>
+    </>
   );
 }

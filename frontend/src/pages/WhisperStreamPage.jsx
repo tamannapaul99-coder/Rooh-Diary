@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { api } from '../api/client';
 import { useAuth } from '../context/AuthContext';
+import SeoHead from '../components/SeoHead';
 
 const FILTER_PILLS = [
   { id: 'all', label: 'All Whispers' },
@@ -131,7 +132,14 @@ export default function WhisperStreamPage() {
   };
 
   return (
-    <div className="flex flex-col w-full max-w-2xl mx-auto">
+    <>
+      <SeoHead
+        title="The Whisper Stream | Rooh Diary"
+        description="Anonymous emotional reflection stream."
+        path="/whispers"
+        noindex
+      />
+      <div className="flex flex-col w-full max-w-2xl mx-auto">
       <div className="relative w-full px-gutter pt-3 pb-space-lg flex flex-col gap-space-md">
         {/* Reassuring Sanctuary Banner */}
         <div className="w-full rounded-xl bg-surface-container-low p-space-md shadow-sm flex items-center gap-3 relative overflow-hidden">
@@ -392,5 +400,6 @@ export default function WhisperStreamPage() {
         </form>
       </div>
     </div>
+    </>
   );
 }

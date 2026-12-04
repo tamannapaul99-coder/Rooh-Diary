@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import {
+  deleteAccount,
   getMe,
   login,
   register,
@@ -17,5 +18,6 @@ router.post('/login', login);
 router.get('/me', requireAuth, getMe);
 router.patch('/profile', requireAuth, updateProfile);
 router.post('/verify-passcode', requireAuth, verifyPasscode);
+router.delete('/account', requireAuth, deleteAccount);
 
 export default router;

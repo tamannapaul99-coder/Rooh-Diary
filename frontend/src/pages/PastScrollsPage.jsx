@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { api } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import EntryDetailModal, { formatEntryDate } from '../components/EntryDetailModal';
+import SeoHead from '../components/SeoHead';
 
 const FILTER_OPTIONS = ['all', 'Quiet', 'Fragile', 'Grateful', 'Heavy', 'Yearning', 'Reflective', 'Bookmarked'];
 
@@ -64,10 +65,17 @@ export default function PastScrollsPage() {
   };
 
   return (
-    <div className="flex flex-col w-full max-w-2xl mx-auto px-margin pb-10 space-y-space-lg">
+    <>
+      <SeoHead
+        title="Past Scrolls | Rooh Diary"
+        description="Private journal archive."
+        path="/scrolls"
+        noindex
+      />
+      <div className="flex flex-col w-full max-w-2xl mx-auto px-margin pb-10 space-y-space-lg">
       <div className="flex items-center justify-between pt-2">
         <Link
-          to="/"
+          to="/journal"
           className="flex items-center gap-1.5 text-on-surface-variant hover:text-on-surface transition-colors py-1"
         >
           <span className="material-symbols-outlined text-[20px]">arrow_back</span>
@@ -207,5 +215,6 @@ export default function PastScrollsPage() {
         onDelete={handleDeleteEntry}
       />
     </div>
+    </>
   );
 }

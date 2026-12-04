@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /journal
+Disallow: /sanctuary
+Disallow: /write
+Disallow: /scrolls
+Disallow: /whispers
+Disallow: /reflections
+Disallow: /api/
+
+Sitemap: https://rooh-diary.tamannapaul99.workers.dev/sitemap.xml

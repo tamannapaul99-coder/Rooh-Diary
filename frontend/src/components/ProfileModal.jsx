@@ -2,7 +2,17 @@ import React, { useEffect, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 
 export default function ProfileModal({ isOpen, onClose, onLockNow }) {
-  const { user, updateProfile, login, register, switchToDemo, showToast, getAvatarSrc } = useAuth();
+  const {
+    user,
+    updateProfile,
+    login,
+    register,
+    switchToDemo,
+    deleteAccount,
+    showToast,
+    getAvatarSrc,
+  } = useAuth();
+  const [confirmDelete, setConfirmDelete] = useState(false);
   const [tab, setTab] = useState('profile'); // 'profile' | 'signin' | 'register'
   const [name, setName] = useState('');
   const [locationLabel, setLocationLabel] = useState('');
@@ -200,6 +210,46 @@ export default function ProfileModal({ isOpen, onClose, onLockNow }) {
                 </button>
               )}
             </div>
+
+            {!user?.isDemo && (
+              <div className="pt-3 border-t border-surface-container space-y-2">
+                {!confirmDelete ? (
+                  <button
+                    type="button"
+                    onClick={() => setConfirmDelete(true)}
+                    className="w-full py-2 text-center font-label-sm text-label-sm text-error hover:underline"
+                  >
+                    Delete my account &amp; all journal data
+                  </button>
+                ) : (
+                  <div className="p-3 rounded-2xl bg-error-container/50 space-y-2 text-center">
+                    <p className="font-label-sm text-label-sm text-on-error-container">
+                      This permanently deletes all your entries, mood logs, and letters.
+                    </p>
+                    <div className="flex gap-2 justify-center">
+                      <button
+                        type="button"
+                        onClick={() => setConfirmDelete(false)}
+                        className="px-4 py-1.5 rounded-full bg-surface-container-lowest text-on-surface font-label-sm"
+                      >
+                        Cancel
+                      </button>
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          await deleteAccount();
+                          setConfirmDelete(false);
+                          onClose();
+                        }}
+                        className="px-4 py-1.5 rounded-full bg-error text-on-error font-label-sm"
+                      >
+                        Confirm Delete
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
           </form>
         ) : (
           <form onSubmit={handleAuthSubmit} className="space-y-3.5">

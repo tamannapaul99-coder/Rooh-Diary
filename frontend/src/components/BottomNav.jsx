@@ -3,16 +3,22 @@ import { NavLink, useLocation } from 'react-router-dom';
 
 export default function BottomNav() {
   const location = useLocation();
-  const isSanctuaryActive = location.pathname === '/' || location.pathname === '/scrolls';
+  const isSanctuaryActive =
+    location.pathname === '/journal' ||
+    location.pathname === '/sanctuary' ||
+    location.pathname === '/scrolls';
   const isWriteActive = location.pathname.startsWith('/write');
   const isWhispersActive = location.pathname === '/whispers';
   const isReflectionsActive = location.pathname === '/reflections';
 
   return (
-    <nav className="fixed bottom-0 w-full z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-2px_12px_rgba(44,44,46,0.03)]">
+    <nav
+      aria-label="Private Sanctuary Navigation"
+      className="fixed bottom-0 w-full z-50 pb-safe bg-surface/95 backdrop-blur-xl border-t border-surface-container/60 shadow-[0_-2px_12px_rgba(48,45,43,0.03)]"
+    >
       <div className="flex justify-around items-center h-20 px-gutter max-w-lg mx-auto">
         <NavLink
-          to="/"
+          to="/journal"
           className={`flex flex-col items-center justify-center min-w-[56px] min-h-[44px] gap-0.5 transition-all duration-200 ${
             isSanctuaryActive
               ? 'text-primary font-semibold'

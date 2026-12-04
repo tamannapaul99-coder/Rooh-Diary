@@ -2,6 +2,7 @@ import { ComfortHeld } from '../models/ComfortHeld.js';
 import { UnsentLetter } from '../models/UnsentLetter.js';
 import { JournalEntry } from '../models/JournalEntry.js';
 import { MoodLog } from '../models/MoodLog.js';
+import { SavedPrompt } from '../models/SavedPrompt.js';
 
 export async function listComforts(req, res, next) {
   try {
@@ -140,17 +141,54 @@ export async function deleteLetter(req, res, next) {
   }
 }
 
+export async function listSavedPrompts(req, res, next) {
+  try {
+    const savedPrompts = await SavedPrompt.find({ userId: req.userId })
+      .sort({ createdAt: -1 })
+      .lean();
+    res.json({ savedPrompts });
+  } catch (err) {
+    next(err);
+  }
+}
+
+export async function toggleSavedPrompt(req, res, next) {
+  try {
+    const { promptId, promptText, category } = req.body;
+    if (!promptId || !promptText || !category) {
+      return res.status(400).json({ message: 'Prompt details are required.' });
+    }
+
+    const existing = await SavedPrompt.findOne({ userId: req.userId, promptId });
+    if (existing) {
+      await existing.deleteOne();
+      return res.json({ saved: false, promptId });
+    }
+
+    const savedPrompt = await SavedPrompt.create({
+      userId: req.userId,
+      promptId: String(promptId).trim(),
+      promptText: String(promptText).trim(),
+      category: String(category).trim(),
+    });
+    res.status(201).json({ saved: true, savedPrompt });
+  } catch (err) {
+    next(err);
+  }
+}
+
 export async function exportArchive(req, res, next) {
   try {
-    const [entries, moodTapestry, comfortsHeld, unsentLetters] = await Promise.all([
+    const [entries, moodTapestry, comfortsHeld, unsentLetters, savedPrompts] = await Promise.all([
       JournalEntry.find({ userId: req.userId }).sort({ recordedAt: -1 }).lean(),
       MoodLog.find({ userId: req.userId }).sort({ dateKey: -1 }).lean(),
       ComfortHeld.find({ userId: req.userId }).sort({ createdAt: -1 }).lean(),
       UnsentLetter.find({ userId: req.userId }).sort({ createdAt: -1 }).lean(),
+      SavedPrompt.find({ userId: req.userId }).sort({ createdAt: -1 }).lean(),
     ]);
 
     const payload = {
-      sanctuary: 'Rooh — Emotional Sanctuary Journal',
+      sanctuary: 'Rooh Diary — Emotional Sanctuary Journal',
       exportedAt: new Date().toISOString(),
       owner: {
         name: req.user.name,
@@ -161,11 +199,13 @@ export async function exportArchive(req, res, next) {
         moodDaysRecorded: moodTapestry.length,
         comfortsHeldCount: comfortsHeld.length,
         unsentLettersCount: unsentLetters.length,
+        savedPromptsCount: savedPrompts.length,
       },
       entries,
       moodTapestry,
       comfortsHeld,
       unsentLetters,
+      savedPrompts,
     };
 
     res.json(payload);

@@ -10,6 +10,7 @@ import entryRoutes from './routes/entryRoutes.js';
 import moodRoutes from './routes/moodRoutes.js';
 import whisperRoutes from './routes/whisperRoutes.js';
 import reflectionRoutes from './routes/reflectionRoutes.js';
+import publicRoutes from './routes/publicRoutes.js';
 import { errorHandler, notFoundHandler } from './middleware/errorMiddleware.js';
 import { ensureDemoSanctuaryUser } from './seed/seedService.js';
 
@@ -66,6 +67,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/entries', entryRoutes);
 app.use('/api/moods', moodRoutes);
 app.use('/api/whispers', whisperRoutes);
+app.use('/api', publicRoutes);
 app.use('/api', reflectionRoutes);
 
 app.use(notFoundHandler);

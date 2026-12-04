@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 580" width="760" height="580">
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F8F5EF"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="75%" cy="22%" r="55%">
+      <stop offset="0%" stop-color="#E9DFD2" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#F8F5EF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="760" height="580" rx="36" fill="#EFE8DD"/>
+  <rect width="760" height="580" rx="36" fill="url(#sun)"/>
+  <circle cx="610" cy="120" r="110" fill="#C9A6A0" opacity="0.18"/>
+  <circle cx="145" cy="465" r="120" fill="#A7B19C" opacity="0.22"/>
+  <!-- Open Sanctuary Journal -->
+  <rect x="130" y="135" width="490" height="330" rx="22" fill="#D8CFC2" opacity="0.45"/>
+  <rect x="140" y="125" width="235" height="330" rx="14" fill="url(#paper)" stroke="#E9DFD2" stroke-width="2"/>
+  <rect x="375" y="125" width="235" height="330" rx="14" fill="url(#paper)" stroke="#E9DFD2" stroke-width="2"/>
+  <line x1="375" y1="128" x2="375" y2="452" stroke="#D8C3B0" stroke-width="2"/>
+  <!-- Soft handwritten-style lines -->
+  <rect x="172" y="175" width="120" height="8" rx="4" fill="#A7B19C" opacity="0.7"/>
+  <rect x="172" y="206" width="165" height="6" rx="3" fill="#806B60" opacity="0.25"/>
+  <rect x="172" y="226" width="150" height="6" rx="3" fill="#806B60" opacity="0.22"/>
+  <rect x="172" y="246" width="160" height="6" rx="3" fill="#806B60" opacity="0.22"/>
+  <rect x="172" y="278" width="140" height="6" rx="3" fill="#C9A6A0" opacity="0.45"/>
+  <rect x="172" y="298" width="158" height="6" rx="3" fill="#806B60" opacity="0.2"/>
+  <rect x="408" y="175" width="145" height="6" rx="3" fill="#806B60" opacity="0.22"/>
+  <rect x="408" y="195" width="165" height="6" rx="3" fill="#806B60" opacity="0.22"/>
+  <rect x="408" y="215" width="132" height="6" rx="3" fill="#806B60" opacity="0.22"/>
+  <!-- Pebble & Botanical sprig -->
+  <path d="M510 345 C485 380 475 402 475 418 C475 438 492 454 514 454 C536 454 553 438 553 418 C553 402 538 380 510 345 Z" fill="#A7B19C" opacity="0.75"/>
+  <circle cx="514" cy="414" r="10" fill="#F8F5EF"/>
+  <path d="M95 280 Q125 220 155 190 M120 240 Q95 225 88 210 M135 215 Q155 210 165 198" stroke="#476552" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <ellipse cx="86" cy="206" rx="14" ry="8" transform="rotate(-25 86 206)" fill="#A7B19C" opacity="0.8"/>
+  <ellipse cx="168" cy="194" rx="14" ry="8" transform="rotate(20 168 194)" fill="#A7B19C" opacity="0.8"/>
+</svg>

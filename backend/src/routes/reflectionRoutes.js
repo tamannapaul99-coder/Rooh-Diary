@@ -5,9 +5,11 @@ import {
   exportArchive,
   listComforts,
   listLetters,
+  listSavedPrompts,
   removeComfort,
   toggleComfortGratitude,
   toggleHoldComfort,
+  toggleSavedPrompt,
   updateLetter,
 } from '../controllers/reflectionController.js';
 import { requireAuth } from '../middleware/authMiddleware.js';
@@ -15,6 +17,9 @@ import { requireAuth } from '../middleware/authMiddleware.js';
 const router = Router();
 
 router.use(requireAuth);
+
+router.get('/prompts/saved', listSavedPrompts);
+router.post('/prompts/saved', toggleSavedPrompt);
 
 router.get('/comforts', listComforts);
 router.post('/comforts', toggleHoldComfort);

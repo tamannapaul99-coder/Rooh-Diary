@@ -12,11 +12,14 @@ const GENTLE_INQUIRIES = [
 
 export async function listEntries(req, res, next) {
   try {
-    const { mood, tag, search, bookmarked } = req.query;
+    const { mood, category, tag, search, bookmarked } = req.query;
     const filter = { userId: req.userId };
 
     if (mood && mood !== 'all') {
       filter.mood = mood;
+    }
+    if (category && category !== 'all') {
+      filter.category = category;
     }
     if (tag) {
       filter.tags = tag.replace(/^#/, '');
@@ -29,6 +32,7 @@ export async function listEntries(req, res, next) {
       filter.$or = [
         { title: { $regex: q, $options: 'i' } },
         { content: { $regex: q, $options: 'i' } },
+        { category: { $regex: q, $options: 'i' } },
         { tags: { $regex: q, $options: 'i' } },
       ];
     }
@@ -80,7 +84,18 @@ export async function getEntry(req, res, next) {
 
 export async function createEntry(req, res, next) {
   try {
-    const { title, content, mood, tags, ambience, promptUsed, isPrivate } = req.body;
+    const {
+      title,
+      content,
+      mood,
+      category,
+      tags,
+      ambience,
+      promptUsed,
+      isPrivate,
+      isDraft,
+      recordedAt,
+    } = req.body;
     if (!content || !String(content).trim()) {
       return res.status(400).json({ message: 'Please write a few words before sealing your page.' });
     }
@@ -89,16 +104,21 @@ export async function createEntry(req, res, next) {
       ? tags.map((t) => String(t).replace(/^#/, '').trim()).filter(Boolean)
       : [];
 
+    const parsedDate = recordedAt ? new Date(recordedAt) : new Date();
+    const validRecordedAt = Number.isNaN(parsedDate.getTime()) ? new Date() : parsedDate;
+
     const entry = await JournalEntry.create({
       userId: req.userId,
       title: title && String(title).trim() ? String(title).trim() : 'Quiet reflection',
       content: String(content).trim(),
       mood: mood || 'Reflective',
+      category: category || 'Daily Reflection',
       tags: cleanedTags,
       ambience: ambience || '',
       promptUsed: promptUsed || '',
       isPrivate: isPrivate !== undefined ? Boolean(isPrivate) : true,
-      recordedAt: new Date(),
+      isDraft: Boolean(isDraft),
+      recordedAt: validRecordedAt,
     });
 
     // Also update today's Mood Tapestry pebble gently
@@ -129,7 +149,7 @@ export async function createEntry(req, res, next) {
 
 export async function updateEntry(req, res, next) {
   try {
-    const { title, content, mood, tags, ambience, isPrivate } = req.body;
+    const { title, content, mood, category, tags, ambience, isPrivate, isDraft, recordedAt } = req.body;
     const entry = await JournalEntry.findOne({ _id: req.params.id, userId: req.userId });
     if (!entry) {
       return res.status(404).json({ message: 'Journal entry not found.' });
@@ -144,6 +164,9 @@ export async function updateEntry(req, res, next) {
     if (mood) {
       entry.mood = mood;
     }
+    if (category) {
+      entry.category = category;
+    }
     if (Array.isArray(tags)) {
       entry.tags = tags.map((t) => String(t).replace(/^#/, '').trim()).filter(Boolean);
     }
@@ -152,6 +175,15 @@ export async function updateEntry(req, res, next) {
     }
     if (typeof isPrivate === 'boolean') {
       entry.isPrivate = isPrivate;
+    }
+    if (typeof isDraft === 'boolean') {
+      entry.isDraft = isDraft;
+    }
+    if (recordedAt) {
+      const parsed = new Date(recordedAt);
+      if (!Number.isNaN(parsed.getTime())) {
+        entry.recordedAt = parsed;
+      }
     }
 
     await entry.save();

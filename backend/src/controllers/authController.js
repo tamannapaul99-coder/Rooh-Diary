@@ -1,5 +1,10 @@
 import bcrypt from 'bcryptjs';
 import { User } from '../models/User.js';
+import { JournalEntry } from '../models/JournalEntry.js';
+import { MoodLog } from '../models/MoodLog.js';
+import { ComfortHeld } from '../models/ComfortHeld.js';
+import { UnsentLetter } from '../models/UnsentLetter.js';
+import { SavedPrompt } from '../models/SavedPrompt.js';
 import { signToken } from '../middleware/authMiddleware.js';
 import { ensureDemoSanctuaryUser, seedMoodTapestryForUser } from '../seed/seedService.js';
 
@@ -158,6 +163,34 @@ export async function verifyPasscode(req, res, next) {
       return res.status(403).json({ verified: false, message: 'Passcode did not match.' });
     }
     res.json({ verified: true });
+  } catch (err) {
+    next(err);
+  }
+}
+
+export async function deleteAccount(req, res, next) {
+  try {
+    const user = await User.findById(req.userId);
+    if (!user) {
+      return res.status(404).json({ message: 'User not found.' });
+    }
+    if (user.isDemo) {
+      return res.status(400).json({
+        message: 'The shared demo sanctuary cannot be deleted. Register a personal account to manage full account deletion.',
+      });
+    }
+
+    await Promise.all([
+      JournalEntry.deleteMany({ userId: req.userId }),
+      MoodLog.deleteMany({ userId: req.userId }),
+      ComfortHeld.deleteMany({ userId: req.userId }),
+      UnsentLetter.deleteMany({ userId: req.userId }),
+      SavedPrompt.deleteMany({ userId: req.userId }),
+    ]);
+
+    await User.deleteOne({ _id: req.userId });
+
+    res.json({ message: 'Your sanctuary account and all personal data have been permanently deleted.' });
   } catch (err) {
     next(err);
   }

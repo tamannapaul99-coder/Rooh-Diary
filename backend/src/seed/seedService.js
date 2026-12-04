@@ -5,6 +5,8 @@ import { MoodLog } from '../models/MoodLog.js';
 import { Whisper } from '../models/Whisper.js';
 import { ComfortHeld } from '../models/ComfortHeld.js';
 import { UnsentLetter } from '../models/UnsentLetter.js';
+import { BlogArticle } from '../models/BlogArticle.js';
+import { BLOG_ARTICLES } from './blogArticlesData.js';
 import { formatDateKey } from '../utils/moodMapper.js';
 
 const STITCH_PEBBLES = [
@@ -113,8 +115,18 @@ export async function seedMoodTapestryForUser(userId) {
   await MoodLog.insertMany(docs);
 }
 
+export async function seedBlogArticlesIfEmpty() {
+  for (const article of BLOG_ARTICLES) {
+    await BlogArticle.findOneAndUpdate(
+      { slug: article.slug },
+      { $setOnInsert: article },
+      { upsert: true, new: false }
+    );
+  }
+}
+
 export async function ensureDemoSanctuaryUser() {
-  await seedGlobalWhispersIfEmpty();
+  await Promise.all([seedGlobalWhispersIfEmpty(), seedBlogArticlesIfEmpty()]);
 
   let user = await User.findOne({ email: 'noor@rooh.sanctuary' });
   if (!user) {

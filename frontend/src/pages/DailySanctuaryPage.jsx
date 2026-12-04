@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { api } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import EntryDetailModal, { formatEntryDate } from '../components/EntryDetailModal';
+import SeoHead from '../components/SeoHead';
 
 const MOOD_PILLS = [
   { label: 'Quiet', bg: 'bg-[#E8EFEA]', text: 'text-[#2F4D3C]', dot: 'bg-[#7A9A85]' },
@@ -235,7 +236,14 @@ export default function DailySanctuaryPage() {
   const remainingEntries = entries.slice(1, 3);
 
   return (
-    <div className="flex flex-col w-full max-w-2xl mx-auto px-margin pb-10 space-y-space-xl">
+    <>
+      <SeoHead
+        title="My Sanctuary Journal | Rooh Diary"
+        description="Private emotional sanctuary dashboard."
+        path="/journal"
+        noindex
+      />
+      <div className="flex flex-col w-full max-w-2xl mx-auto px-margin pb-10 space-y-space-xl">
       {/* Atmospheric Greeting & Breathing Anchor */}
       <section className="flex flex-col pt-2">
         <div className="flex items-center justify-between mb-2">
@@ -424,5 +432,6 @@ export default function DailySanctuaryPage() {
         onDelete={handleDeleteEntry}
       />
     </div>
+    </>
   );
 }

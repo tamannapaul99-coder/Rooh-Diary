@@ -141,3 +141,20 @@ npm run dev
 ```
 
 Frontend runs at `http://localhost:5173` and communicates with the backend at `http://localhost:5000/api` using the single root `.env` file.
+
+---
+
+## 8. Google Search Console, GA4, GTM & Bing Webmaster Setup
+
+All analytics and webmaster verification tags are configured through frontend environment variables (none are hardcoded or assumed active until you supply your IDs):
+
+| Variable | Purpose | Where to Set |
+| --- | --- | --- |
+| `VITE_SITE_URL` | Canonical URL & Schema.org base (`https://rooh-diary.tamannapaul99.workers.dev`) | Cloudflare Build Env & `.env` |
+| `VITE_GA4_MEASUREMENT_ID` | Google Analytics 4 (`G-XXXXXXXXXX`) | Cloudflare Build Env & `.env` |
+| `VITE_GTM_ID` | Google Tag Manager (`GTM-XXXXXXX`) | Cloudflare Build Env & `.env` |
+| `VITE_GOOGLE_SITE_VERIFICATION` | Google Search Console HTML `<meta>` verification token | Cloudflare Build Env & `.env` |
+| `VITE_BING_SITE_VERIFICATION` | Bing Webmaster Tools (`msvalidate.01`) verification token | Cloudflare Build Env & `.env` |
+
+After verifying your site in Google Search Console and Bing Webmaster Tools, submit your XML sitemap at:
+`https://rooh-diary.tamannapaul99.workers.dev/sitemap.xml`

@@ -86,6 +86,14 @@ export function AuthProvider({ children }) {
     return demoUser;
   };
 
+  const deleteAccount = async () => {
+    await api.delete('/auth/account');
+    localStorage.removeItem('rooh_token');
+    setIsAppLocked(false);
+    await startDemoSession();
+    showToast('Your account and all private entries were permanently deleted.', 'delete');
+  };
+
   const getAvatarSrc = () => {
     return user?.avatarStyle === 'illustrated'
       ? '/images/avatar-illustrated.png'
@@ -106,6 +114,7 @@ export function AuthProvider({ children }) {
         updateProfile,
         verifyPasscode,
         switchToDemo,
+        deleteAccount,
         getAvatarSrc,
       }}
     >

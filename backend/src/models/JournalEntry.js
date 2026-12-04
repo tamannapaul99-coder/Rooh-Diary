@@ -48,6 +48,23 @@ const journalEntrySchema = new mongoose.Schema(
       trim: true,
       default: '',
     },
+    category: {
+      type: String,
+      enum: [
+        'Daily Reflection',
+        'Self-Discovery',
+        'Emotional Expression',
+        'Gratitude',
+        'Personal Growth',
+        'Healing & Reflection',
+        'Life Experiences',
+      ],
+      default: 'Daily Reflection',
+    },
+    isDraft: {
+      type: Boolean,
+      default: false,
+    },
     isPrivate: {
       type: Boolean,
       default: true,

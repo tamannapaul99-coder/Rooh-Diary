@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#F8F5EF"/>
+  <circle cx="960" cy="140" r="220" fill="#E9DFD2" opacity="0.7"/>
+  <circle cx="200" cy="520" r="190" fill="#A7B19C" opacity="0.22"/>
+  <circle cx="980" cy="490" r="150" fill="#C9A6A0" opacity="0.22"/>
+  <rect x="110" y="95" width="980" height="440" rx="36" fill="#FFFFFF" stroke="#E9DFD2" stroke-width="2"/>
+  <path d="M220 220 C190 265 180 295 180 322 C180 350 202 372 230 372 C258 372 280 350 280 322 C280 295 260 265 220 220 Z" fill="#A7B19C" opacity="0.45"/>
+  <circle cx="230" cy="316" r="16" fill="#476552"/>
+  <text x="330" y="255" font-family="Georgia, serif" font-size="62" fill="#302D2B">Rooh Diary</text>
+  <text x="330" y="318" font-family="Arial, sans-serif" font-size="28" fill="#806B60">Emotional Sanctuary Journal &amp; Self-Discovery</text>
+  <text x="330" y="388" font-family="Georgia, serif" font-style="italic" font-size="24" fill="#476552">“A little space for your thoughts. A little peace for your soul.”</text>
+</svg>
